@@ -28,27 +28,14 @@ A powerful and secure payment processing SDK for Android applications that enabl
 
 ### Initialization
 
-Initialize the SDK once in your `Application.onCreate()`, before showing any sheet:
+Initialize the SDK in your activity before showing any sheet:
 
 ```kotlin
-class App : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        PaymentSdk.initialize(
-            context = this,
-            environment = EnvironmentType.PRODUCTION, // Options: PRODUCTION, STAGING, DEVELOPMENT(baseUrl)
-            language = LanguageType.UK // Options: UK, EN
-        )
-    }
-}
-```
-
-Register your `Application` class in `AndroidManifest.xml`:
-
-```xml
-<application
-    android:name=".App"
-    ... >
+PaymentSdk.initialize(
+    context = activity,
+    environment = EnvironmentType.PRODUCTION, // Options: PRODUCTION, STAGING, DEVELOPMENT(baseUrl)
+    language = LanguageType.UK // Options: UK, EN
+)
 ```
 
 ## 💳 Features
@@ -213,7 +200,12 @@ class YourActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // SDK is already initialized in Application.onCreate() (see "Initialization")
+        // Initialize SDK
+        PaymentSdk.initialize(
+            context = this,
+            environment = EnvironmentType.PRODUCTION,
+            language = LanguageType.UK
+        )
 
         // Show payment sheet
         PaymentSdk.showPaymentSheet(
